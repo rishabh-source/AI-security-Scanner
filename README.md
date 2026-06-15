@@ -8,9 +8,9 @@ An end-to-end integration for discovering, validating, and red-team scanning Bot
 
 | | URL |
 |---|---|
-| **UI (Dashboard)** | **https://ai-security-scanner-production.up.railway.app** |
-| **API Base** | `https://ai-security-scanner-production.up.railway.app/api/v1` |
-| **Health Check** | `https://ai-security-scanner-production.up.railway.app/health` |
+| **UI (Dashboard)** | **https://ai-security-scanner-production-a198.up.railway.app** |
+| **API Base** | `https://ai-security-scanner-production-a198.up.railway.app/api/v1` |
+| **Health Check** | `https://ai-security-scanner-production-a198.up.railway.app/health` |
 | **Auth** | **None** — all endpoints are open for evaluation (no API key required) |
 
 > **Note:** If the live URL is not yet active, see [Local Development Setup](#local-development-setup) below to run everything locally.
