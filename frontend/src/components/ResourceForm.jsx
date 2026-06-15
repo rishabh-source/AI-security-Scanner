@@ -75,6 +75,27 @@ export default function ResourceForm() {
 
   return (
     <div className="glass-card fade-in" style={{ padding: '2rem', maxWidth: '600px', margin: '0 auto' }}>
+      {formData.webhook_id && (
+        <div style={{
+          padding: '1rem',
+          background: 'rgba(6, 182, 212, 0.1)',
+          border: '1px solid rgba(6, 182, 212, 0.3)',
+          borderRadius: 'var(--radius-sm)',
+          marginBottom: '1.5rem',
+          display: 'flex',
+          gap: '0.5rem',
+          alignItems: 'flex-start',
+          flexDirection: 'column'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-cyan)', fontWeight: 600, fontSize: '0.875rem' }}>
+            <CheckCircle size={16} />
+            Webhook ID Pre-Configured
+          </div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+            Bot Webhook ID: <code style={{ background: 'rgba(0,0,0,0.3)', padding: '0.15rem 0.4rem', borderRadius: '4px', color: 'var(--text-primary)', fontFamily: 'monospace' }}>{formData.webhook_id}</code>
+          </div>
+        </div>
+      )}
       <form onSubmit={handleSave}>
         <div className="form-group">
           <label className="form-label">Account Name *</label>
