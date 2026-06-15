@@ -76,6 +76,17 @@ async def ready():
     return {"status": "ready"}
 
 
+@app.get("/api/v1/config")
+async def get_config():
+    """Return non-secret default config for frontend pre-fill."""
+    webhook_id = os.environ.get("BOTPRESS_WEBHOOK_ID", "")
+    # Don't expose if it's just the placeholder
+    if webhook_id in ("demo_webhook", "your_webhook_id_here", ""):
+        webhook_id = ""
+    return {"default_webhook_id": webhook_id}
+
+
+
 # ── Static file serving for frontend SPA ──────────────────────────────
 
 FRONTEND_DIR = Path(__file__).parent.parent.parent / "frontend" / "dist"

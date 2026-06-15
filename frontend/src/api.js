@@ -65,3 +65,7 @@ export async function checkHealth() {
   if (!res.ok) throw new Error('Health check failed');
   return res.json();
 }
+
+export async function getConfig() {
+  return fetchApi('/config');
+}

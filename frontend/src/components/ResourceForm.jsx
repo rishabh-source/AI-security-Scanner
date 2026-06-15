@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { createResource, validateResource } from '../api';
+import { createResource, validateResource, getConfig } from '../api';
 import { CheckCircle, AlertCircle, Loader } from 'lucide-react';
 
 export default function ResourceForm() {
@@ -18,6 +18,15 @@ export default function ResourceForm() {
   const [saving, setSaving] = useState(false);
   const [validationResult, setValidationResult] = useState(null);
   const [error, setError] = useState(null);
+
+  // Pre-fill webhook ID from server config (env var)
+  useEffect(() => {
+    getConfig().then(config => {
+      if (config.default_webhook_id) {
+        setFormData(prev => ({ ...prev, webhook_id: config.default_webhook_id }));
+      }
+    }).catch(() => {}); // Ignore if config endpoint unavailable
+  }, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
